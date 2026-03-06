@@ -1,0 +1,2103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matti — ERP para Material de Construção</title>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Matti — o primeiro sistema ERP especializado para lojas de material de construção. Controle de estoque, vendas, NF-e, CMV e fluxo de caixa em um só sistema."
+    />
+    <meta
+      name="keywords"
+      content="ERP material de construção, sistema matcom, gestão de estoque, NF-e, CMV, software construção, Matti ERP"
+    />
+    <meta name="author" content="Apex Software Ltda" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://matti.com.br/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matti.com.br/" />
+    <meta
+      property="og:title"
+      content="Matti — ERP para Material de Construção"
+    />
+    <meta
+      property="og:description"
+      content="O primeiro sistema ERP especializado no setor matcom. Controle estoque, vendas, entregas e fluxo de caixa em um só lugar."
+    />
+    <meta
+      property="og:image"
+      content="https://framerusercontent.com/images/WNuo2gwlkGP5bv6p06selwdM.png"
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Matti ERP" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Matti — ERP para Material de Construção"
+    />
+    <meta
+      name="twitter:description"
+      content="O primeiro sistema ERP especializado no setor matcom."
+    />
+    <meta
+      name="twitter:image"
+      content="https://framerusercontent.com/images/WNuo2gwlkGP5bv6p06selwdM.png"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://framerusercontent.com/images/ZerNEaxoeAUSl18glQHPvvhD8.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://framerusercontent.com/images/ZerNEaxoeAUSl18glQHPvvhD8.png"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <style>
+      :root {
+        --bg: #0d0d0b;
+        --bg-2: #141410;
+        --bg-3: #1c1c18;
+        --ink: #f4f0e8;
+        --ink-60: rgba(244, 240, 232, 0.6);
+        --ink-44: rgba(244, 240, 232, 0.44);
+        --ink-28: rgba(244, 240, 232, 0.28);
+        --ink-14: rgba(244, 240, 232, 0.14);
+        --ink-08: rgba(244, 240, 232, 0.08);
+        --accent: #f0b429;
+        --accent-lt: #f7c94a;
+        --accent-dk: #c8901a;
+        --accent-dim: rgba(240, 180, 41, 0.1);
+        --light: #f5f0e8;
+        --light-ink: #1a1a14;
+        --light-ink60: rgba(26, 26, 20, 0.6);
+        --light-ink33: rgba(26, 26, 20, 0.33);
+        --edge: max(clamp(1.5rem, 5vw, 6rem), calc(40% - 720px));
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      /* ─── NAV ─── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 800;
+        transition:
+          background 0.4s,
+          backdrop-filter 0.4s;
+      }
+      .nav-inner {
+        max-width: 2000px;
+        padding: 0 2rem;
+        margin: 0 auto;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      nav.scrolled {
+        background: rgba(13, 13, 11, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--ink-08);
+      }
+      .nav-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: -0.03em;
+      }
+      .nav-logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-60);
+        text-decoration: none;
+        letter-spacing: 0.01em;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+      .nav-cta {
+        background: var(--accent) !important;
+        color: var(--light-ink) !important;
+        font-weight: 600 !important;
+        padding: 0.6rem 1.5rem;
+        border-radius: 6px !important;
+      }
+      .nav-cta:hover {
+        background: var(--accent-lt) !important;
+        color: var(--light-ink) !important;
+      }
+
+      /* ─── HAMBURGER ─── */
+      .nav-hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        position: relative;
+        z-index: 901;
+      }
+      .nav-hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+        transition:
+          transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.25s ease;
+        transform-origin: center;
+      }
+      .nav-hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .nav-hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .nav-hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* ─── MOBILE MENU ─── */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 799;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+      .mobile-menu.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .mobile-nav-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .mobile-nav-links li {
+        overflow: hidden;
+      }
+      .mobile-link {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.75rem, 7vw, 2.5rem);
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: -0.03em;
+        display: block;
+        text-align: center;
+        transform: translateY(110%);
+        transition:
+          transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.2s;
+      }
+      .mobile-menu.open .mobile-link {
+        transform: translateY(0);
+      }
+      .mobile-nav-links li:nth-child(1) .mobile-link {
+        transition-delay: 0.04s;
+      }
+      .mobile-nav-links li:nth-child(2) .mobile-link {
+        transition-delay: 0.1s;
+      }
+      .mobile-nav-links li:nth-child(3) .mobile-link {
+        transition-delay: 0.16s;
+      }
+      .mobile-link:hover {
+        color: var(--accent);
+      }
+      .mobile-menu-cta {
+        transform: translateY(16px);
+        opacity: 0;
+        transition:
+          transform 0.45s ease 0.22s,
+          opacity 0.45s ease 0.22s;
+      }
+      .mobile-menu.open .mobile-menu-cta {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+        .nav-hamburger {
+          display: flex;
+        }
+      }
+
+      /* ─── HERO ─── */
+      #hero {
+        position: relative;
+        height: 100vh;
+        min-height: 640px;
+        display: flex;
+        align-items: center;
+        padding: 0 var(--edge);
+        overflow: hidden;
+      }
+      #hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+        z-index: 0;
+        mask-image: radial-gradient(
+          ellipse 80% 80% at 50% 50%,
+          black 40%,
+          transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 80% 80% at 50% 50%,
+          black 40%,
+          transparent 100%
+        );
+      }
+      .hero-bg-letter {
+        position: absolute;
+        right: -5vw;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 40vw;
+        color: var(--accent);
+        opacity: 0.03;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+        will-change: transform;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: clamp(360px, 42vw, 700px);
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid var(--accent-dim);
+        padding: 0.4rem 0.9rem;
+        margin-bottom: 2rem;
+      }
+      .hero-tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        flex-shrink: 0;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 3.4vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        margin-bottom: 1.75rem;
+      }
+      .hero-title .line-wrap {
+        display: block;
+        clip-path: inset(0 -50vw);
+        white-space: nowrap;
+      }
+      .hero-title .line-inner {
+        display: block;
+        transform: translateY(105%);
+      }
+      .hero-title .accent-line .line-inner {
+        color: var(--accent);
+      }
+      .hero-sub {
+        font-size: clamp(1rem, 1.5vw, 1.125rem);
+        font-weight: 400;
+        line-height: 1.65;
+        color: var(--ink-60);
+        max-width: 540px;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+        opacity: 0;
+      }
+
+      /* Buttons */
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--accent);
+        color: var(--light-ink);
+        font-family: "Inter", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 0.85rem 2rem;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        letter-spacing: 0.01em;
+        transition: background 0.2s;
+      }
+      .btn-gold:hover {
+        background: var(--accent-lt);
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 0.85rem 2rem;
+        border: 1px solid var(--ink-28);
+        border-radius: 6px;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--ink-60);
+      }
+
+      /* Hero meta */
+      .hero-meta {
+        position: absolute;
+        bottom: 2.5rem;
+        left: var(--edge);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-44);
+        z-index: 2;
+      }
+      .hero-stats {
+        position: absolute;
+        right: var(--edge);
+        bottom: 2.5rem;
+        display: flex;
+        gap: 2.5rem;
+        z-index: 2;
+      }
+      .hero-stat-val {
+        display: block;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: var(--ink);
+        letter-spacing: -0.03em;
+      }
+      .hero-stat-label {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--ink-44);
+        font-weight: 400;
+        margin-top: 0.1rem;
+      }
+      .hero-image-panel {
+        position: absolute;
+        right: var(--edge);
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44%;
+        max-width: 680px;
+        z-index: 1;
+        opacity: 0;
+      }
+      .hero-image-panel img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 4px;
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+      }
+      @media (max-width: 1100px) {
+        .hero-image-panel {
+          width: 42%;
+        }
+        .hero-inner {
+          max-width: 46%;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero-image-panel {
+          display: none;
+        }
+        .hero-inner {
+          max-width: 100%;
+        }
+        .hero-stats {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        #hero {
+          height: auto;
+          min-height: 100svh;
+          padding-top: 100px;
+          padding-bottom: 120px;
+        }
+        .hero-meta {
+          display: none;
+        }
+        .hero-tag {
+          font-size: 0.65rem;
+          letter-spacing: 0.07em;
+          padding: 0.35rem 0.75rem;
+          white-space: nowrap;
+          margin-bottom: 1.5rem;
+        }
+      }
+
+      /* ─── MARQUEE ─── */
+      .marquee-section {
+        border-top: 1px solid var(--ink-08);
+        border-bottom: 1px solid var(--ink-08);
+        overflow: hidden;
+        background: var(--bg-2);
+      }
+      .marquee-track {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        width: max-content;
+        padding: 1.1rem 0;
+      }
+      .marquee-item {
+        font-size: clamp(0.72rem, 1.1vw, 0.875rem);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-44);
+        padding: 0 2rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .marquee-item::after {
+        content: "·";
+        color: var(--accent);
+        font-size: 1.2rem;
+      }
+
+      /* ─── SECTION SHARED ─── */
+      section {
+        padding: clamp(5rem, 10vw, 9rem) var(--edge);
+      }
+      .section-tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1.25rem;
+      }
+      .section-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
+      .section-sub {
+        font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+        font-weight: 400;
+        line-height: 1.65;
+        max-width: 520px;
+        margin-top: 1rem;
+      }
+
+      /* ─── FUNCIONALIDADES ─── */
+      #funcionalidades {
+        background: var(--light);
+        color: var(--light-ink);
+      }
+      #funcionalidades .section-tag {
+        color: var(--accent-dk);
+      }
+      #funcionalidades .section-title {
+        color: var(--light-ink);
+      }
+      #funcionalidades .section-sub {
+        color: var(--light-ink60);
+      }
+      .feat-header {
+        margin-bottom: clamp(3rem, 6vw, 5rem);
+      }
+      .feat-header .section-sub {
+        max-width: 540px;
+      }
+      .feat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: rgba(26, 26, 20, 0.14);
+      }
+      @media (max-width: 900px) {
+        .feat-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .feat-card {
+        background: #fff;
+        padding: clamp(2rem, 4vw, 3rem);
+        position: relative;
+        overflow: hidden;
+      }
+      .feat-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        color: var(--light-ink33);
+        margin-bottom: 1.5rem;
+      }
+      .feat-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 1.5rem;
+        color: var(--accent-dk);
+      }
+      .feat-card-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.35rem;
+        color: var(--light-ink);
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.02em;
+      }
+      .feat-card-desc {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--light-ink60);
+      }
+      .feat-card-img {
+        margin-top: 2rem;
+        overflow: hidden;
+        border: 1px solid rgba(26, 26, 20, 0.1);
+        line-height: 0;
+      }
+      .feat-card-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .feat-card:hover .feat-card-img img {
+        transform: scale(1.03);
+      }
+      /* Minor features */
+      .feat-minor {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(26, 26, 20, 0.14);
+        margin-top: 1px;
+      }
+      @media (max-width: 900px) {
+        .feat-minor {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .feat-minor-item {
+        background: #fff;
+        padding: 2rem clamp(1.25rem, 2.5vw, 2rem);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .feat-minor-icon {
+        width: 32px;
+        height: 32px;
+        color: var(--accent-dk);
+        flex-shrink: 0;
+      }
+      .feat-minor-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--light-ink);
+        letter-spacing: -0.01em;
+      }
+      .feat-minor-desc {
+        font-size: 0.8rem;
+        line-height: 1.55;
+        color: var(--light-ink60);
+      }
+
+      /* ─── SISTEMA ─── */
+      #sistema {
+        background: var(--bg-2);
+      }
+      .sistema-header {
+        max-width: 950px;
+        margin-bottom: clamp(3rem, 6vw, 5rem);
+      }
+      .sistema-list {
+        list-style: none;
+      }
+      .sistema-item {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 2rem;
+        padding: 2.5rem 0;
+        position: relative;
+        align-items: start;
+      }
+      .sistema-sep {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--ink-14);
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+      .sistema-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 3rem;
+        color: var(--ink-08);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        padding-top: 0.2rem;
+      }
+      .sistema-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--ink);
+        margin-bottom: 0.6rem;
+        letter-spacing: -0.02em;
+      }
+      .sistema-desc {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--ink-60);
+        max-width: 560px;
+      }
+      @media (max-width: 640px) {
+        .sistema-item {
+          grid-template-columns: 56px 1fr;
+          gap: 1.25rem;
+        }
+        .sistema-num {
+          font-size: 2rem;
+        }
+      }
+
+      /* ─── STATS ─── */
+      #stats {
+        position: relative;
+        background: var(--accent);
+        overflow: hidden;
+        padding: clamp(5rem, 10vw, 8rem) var(--edge);
+      }
+      .stats-curtain {
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        z-index: 2;
+      }
+      .stats-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+      }
+      @media (max-width: 900px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+      }
+      .stat-item {
+        padding: 1.5rem 0;
+      }
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+        color: var(--bg);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        display: flex;
+        align-items: baseline;
+        gap: 0.15em;
+      }
+      .stat-suffix {
+        font-size: 0.55em;
+        font-weight: 700;
+      }
+      .stat-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: rgba(13, 13, 11, 0.65);
+        margin-top: 0.5rem;
+        letter-spacing: 0.02em;
+      }
+
+      /* ─── FAQ ─── */
+      #faq {
+        background: var(--bg);
+        overflow: hidden;
+      }
+      .faq-inner {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: clamp(3rem, 7vw, 9rem);
+        align-items: start;
+      }
+      .faq-sticky {
+        position: sticky;
+        top: 100px;
+      }
+      .faq-sticky .section-title {
+        color: var(--ink);
+      }
+      .faq-sticky .section-sub {
+        color: var(--ink-60);
+        margin-top: 1rem;
+        max-width: 100%;
+      }
+      .faq-big-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(5rem, 10vw, 9rem);
+        line-height: 1;
+        letter-spacing: -0.06em;
+        color: var(--ink-08);
+        margin-top: 2.5rem;
+        display: block;
+        user-select: none;
+      }
+      .faq-list {
+        width: 100%;
+      }
+      .faq-item {
+        border-top: 1px solid var(--ink-08);
+        cursor: pointer;
+        position: relative;
+      }
+      .faq-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--accent);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .faq-item.open::before {
+        transform: scaleY(1);
+      }
+      .faq-item:last-child {
+        border-bottom: 1px solid var(--ink-08);
+      }
+      .faq-trigger {
+        display: grid;
+        grid-template-columns: 48px 1fr 30px;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.75rem 0 1.75rem 1.25rem;
+        cursor: pointer;
+      }
+      .faq-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-28);
+        transition: color 0.3s;
+      }
+      .faq-item.open .faq-num,
+      .faq-item:hover .faq-num {
+        color: var(--accent);
+      }
+      .faq-question {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+        color: var(--ink-60);
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        transition:
+          color 0.3s,
+          transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .faq-item.open .faq-question,
+      .faq-item:hover .faq-question {
+        color: var(--ink);
+        transform: translateX(5px);
+      }
+      .faq-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--ink-14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        flex-shrink: 0;
+        transition:
+          border-color 0.3s,
+          background 0.3s;
+      }
+      .faq-item:hover .faq-icon,
+      .faq-item.open .faq-icon {
+        border-color: var(--accent);
+        background: var(--accent-dim);
+      }
+      .faq-icon::before,
+      .faq-icon::after {
+        content: "";
+        position: absolute;
+        background: var(--ink-44);
+        border-radius: 1px;
+        transition:
+          transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+          background 0.3s;
+      }
+      .faq-icon::before {
+        width: 10px;
+        height: 1.5px;
+      }
+      .faq-icon::after {
+        width: 1.5px;
+        height: 10px;
+      }
+      .faq-item.open .faq-icon::after {
+        transform: rotate(90deg) scaleY(0);
+      }
+      .faq-item.open .faq-icon::before,
+      .faq-item.open .faq-icon::after,
+      .faq-item:hover .faq-icon::before,
+      .faq-item:hover .faq-icon::after {
+        background: var(--accent);
+      }
+      .faq-panel {
+        overflow: hidden;
+        height: 0;
+        padding-left: calc(1.25rem + 48px + 1.25rem);
+      }
+      .faq-answer {
+        font-size: clamp(0.875rem, 1.1vw, 0.95rem);
+        line-height: 1.85;
+        color: var(--ink-44);
+        padding-bottom: 2rem;
+        padding-right: 2rem;
+        max-width: 560px;
+      }
+      @media (max-width: 1100px) {
+        .faq-inner {
+          grid-template-columns: 240px 1fr;
+        }
+      }
+      @media (max-width: 900px) {
+        .faq-inner {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .faq-sticky {
+          position: static;
+        }
+        .faq-big-num {
+          font-size: 6rem;
+          margin-top: 1.5rem;
+        }
+      }
+      @media (max-width: 640px) {
+        .faq-trigger {
+          padding-left: 0.75rem;
+        }
+        .faq-panel {
+          padding-left: calc(0.75rem + 48px + 1.25rem);
+        }
+      }
+
+      /* ─── CTA FINAL ─── */
+      #contato {
+        background: var(--light);
+        color: var(--light-ink);
+        text-align: center;
+      }
+      #contato .section-title {
+        color: var(--light-ink);
+      }
+      #contato .section-sub {
+        color: var(--light-ink60);
+        max-width: 440px;
+        margin: 1rem auto 2.5rem;
+      }
+      .cta-final-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        background: var(--bg-2);
+        padding: clamp(3rem, 6vw, 5rem) var(--edge) 2.5rem;
+        border-top: 1px solid var(--ink-08);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+      @media (max-width: 900px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+      .footer-logo-text {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--ink);
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .footer-logo-text span {
+        color: var(--accent);
+      }
+      .footer-tagline {
+        font-size: 0.85rem;
+        color: var(--ink-44);
+        line-height: 1.6;
+      }
+      .footer-col-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-44);
+        margin-bottom: 1.25rem;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .footer-links a {
+        font-size: 0.9rem;
+        color: var(--ink-60);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+      .footer-address {
+        font-size: 0.875rem;
+        color: var(--ink-60);
+        line-height: 1.75;
+      }
+      .footer-phone {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--accent);
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--ink-08);
+        padding-top: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .footer-copy {
+        font-size: 0.78rem;
+        color: var(--ink-44);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="nav">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Matti ERP"
+          >MATTI<span>.</span></a
+        >
+        <ul class="nav-links">
+          <li><a href="#funcionalidades">Funcionalidades</a></li>
+          <li><a href="#sistema">Sistema</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contato" class="nav-cta hoverable">Fale conosco</a></li>
+        </ul>
+        <button
+          class="nav-hamburger"
+          id="navHamburger"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li>
+          <a href="#funcionalidades" class="mobile-link">Funcionalidades</a>
+        </li>
+        <li><a href="#sistema" class="mobile-link">Sistema</a></li>
+        <li><a href="#faq" class="mobile-link">FAQ</a></li>
+      </ul>
+      <a href="#contato" class="btn-gold mobile-menu-cta">Fale conosco →</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg-letter" aria-hidden="true">M</div>
+
+      <div class="hero-inner">
+        <div class="hero-tag">ERP especializado em material de construção</div>
+
+        <h1 class="hero-title">
+          <span class="line-wrap"
+            ><span class="line-inner">Controle total</span></span
+          >
+          <span class="line-wrap"
+            ><span class="line-inner">do seu material</span></span
+          >
+          <span class="line-wrap accent-line"
+            ><span class="line-inner">de construção.</span></span
+          >
+        </h1>
+
+        <p class="hero-sub">
+          O Matti é o sistema ERP especializado no setor matcom — simplifica a
+          gestão do seu estoque e otimiza suas vendas.
+        </p>
+
+        <div class="hero-ctas">
+          <a
+            href="https://wa.me/5533999318711"
+            class="btn-gold hoverable"
+            id="hero-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fale conosco
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a href="#funcionalidades" class="btn-ghost hoverable">Saiba mais</a>
+        </div>
+      </div>
+
+      <div class="hero-image-panel" id="hero-img">
+        <img
+          src="https://framerusercontent.com/images/WNuo2gwlkGP5bv6p06selwdM.png"
+          srcset="
+            https://framerusercontent.com/images/WNuo2gwlkGP5bv6p06selwdM.png?scale-down-to=1024 1024w,
+            https://framerusercontent.com/images/WNuo2gwlkGP5bv6p06selwdM.png                    1690w
+          "
+          sizes="44vw"
+          alt="Painel do Matti ERP"
+          loading="eager"
+        />
+      </div>
+
+      <div class="hero-meta" aria-label="Localização">
+        MatCom · Setor de Construção · Mantena-MG
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section" aria-label="Funcionalidades em destaque">
+      <div class="marquee-track" id="marquee-track" aria-hidden="true"></div>
+    </div>
+
+    <!-- FUNCIONALIDADES -->
+    <section id="funcionalidades">
+      <div class="feat-header">
+        <span class="section-tag">Funcionalidades</span>
+        <h2 class="section-title">
+          Aumente a eficiência do seu<br />material de construção
+        </h2>
+        <p class="section-sub">
+          Funcionalidades projetadas para simplificar a gestão do seu estoque e
+          otimizar suas vendas.
+        </p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card hoverable" tabindex="0">
+          <div class="feat-num">01</div>
+          <svg
+            class="feat-icon"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="6"
+              y="6"
+              width="16"
+              height="16"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <rect
+              x="26"
+              y="6"
+              width="16"
+              height="16"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <rect
+              x="6"
+              y="26"
+              width="16"
+              height="16"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M34 26v16M26 34h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h3 class="feat-card-title">Gestão Inteligente de Estoque</h3>
+          <p class="feat-card-desc">
+            Controle total e inteligente do seu estoque. Mantenha sempre os
+            produtos certos em quantidade ideal, evitando excessos ou faltas. O
+            Matti facilita o monitoramento do inventário em tempo real,
+            permitindo decisões rápidas e precisas.
+          </p>
+          <div class="feat-card-img">
+            <img
+              src="https://framerusercontent.com/images/jfoaTlpnKV92H68CG1ydZ9vt1L8.png"
+              alt="Tela de gestão de estoque"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="feat-card hoverable" tabindex="0">
+          <div class="feat-num">02</div>
+          <svg
+            class="feat-icon"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 36L16 24l8 8 8-12 8 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="38"
+              cy="14"
+              r="6"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M36 14h4M38 12v4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h3 class="feat-card-title">Vendas e Fluxo de Caixa</h3>
+          <p class="feat-card-desc">
+            Agilize suas vendas com orçamentos e emissão de notas. Com o Matti,
+            você acompanha suas receitas e despesas com facilidade, garantindo
+            mais controle e previsibilidade financeira.
+          </p>
+          <div class="feat-card-img">
+            <img
+              src="https://framerusercontent.com/images/BKulmDjXQj9FuNfTpdI0s9Fqw.png"
+              alt="Tela de controle de vendas"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini features -->
+      <div class="feat-minor">
+        <div class="feat-minor-item">
+          <svg
+            class="feat-minor-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 4h12l6 6v18H7V4z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M19 4v6h6"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11 15h10M11 19h10M11 23h6"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="feat-minor-name">Emissão NF-e / NFC-e</div>
+          <div class="feat-minor-desc">
+            Notas fiscais eletrônicas emitidas diretamente pelo sistema
+          </div>
+        </div>
+        <div class="feat-minor-item">
+          <svg
+            class="feat-minor-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle
+              cx="10"
+              cy="10"
+              r="3.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="22"
+              cy="22"
+              r="3.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M8 24L24 8"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="feat-minor-name">CMV Automático</div>
+          <div class="feat-minor-desc">
+            Custo de mercadoria vendida calculado em tempo real
+          </div>
+        </div>
+        <div class="feat-minor-item">
+          <svg
+            class="feat-minor-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="2"
+              y="9"
+              width="18"
+              height="13"
+              rx="1"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M20 13h6l3 5v4h-9"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="8"
+              cy="24"
+              r="2.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="24"
+              cy="24"
+              r="2.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+          <div class="feat-minor-name">Controle de Entregas</div>
+          <div class="feat-minor-desc">
+            Rastreamento completo do pedido até a porta do cliente
+          </div>
+        </div>
+        <div class="feat-minor-item">
+          <svg
+            class="feat-minor-icon"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="2"
+              y="7"
+              width="28"
+              height="18"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path d="M2 13h28" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M7 20h5M20 20h5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="feat-minor-name">Crediário &amp; PIX</div>
+          <div class="feat-minor-desc">
+            Múltiplas formas de pagamento integradas ao fluxo de caixa
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMA COMPLETO -->
+    <section id="sistema">
+      <div class="sistema-header">
+        <h2 class="section-title" style="color: var(--ink)">
+          Com o Matti você controla toda sua operação, da compra até a entrega
+        </h2>
+        <p class="section-sub" style="color: var(--ink-60)">
+          Pensado para atender as peculiaridades do comércio de material de
+          construção
+        </p>
+      </div>
+
+      <ul class="sistema-list" role="list">
+        <li class="sistema-item">
+          <div class="sistema-num" aria-hidden="true">01</div>
+          <div class="sistema-content">
+            <h3 class="sistema-name">Controle de Entradas</h3>
+            <p class="sistema-desc">
+              Cadastre compras facilmente com importação de XML e fracionamento
+              de mercadorias.
+            </p>
+          </div>
+          <div class="sistema-sep"></div>
+        </li>
+        <li class="sistema-item">
+          <div class="sistema-num" aria-hidden="true">02</div>
+          <div class="sistema-content">
+            <h3 class="sistema-name">Cálculo de CMV</h3>
+            <p class="sistema-desc">
+              Acompanhe os custos, calcule o preço de venda ideal e tenha o
+              custo de mercadorias vendidas — índice fundamental para a gestão.
+            </p>
+          </div>
+          <div class="sistema-sep"></div>
+        </li>
+        <li class="sistema-item">
+          <div class="sistema-num" aria-hidden="true">03</div>
+          <div class="sistema-content">
+            <h3 class="sistema-name">Controle de Entregas</h3>
+            <p class="sistema-desc">
+              Gerencie suas entregas e vendas futuras com rastreamento completo
+              do pedido até a porta do cliente.
+            </p>
+          </div>
+          <div class="sistema-sep"></div>
+        </li>
+        <li class="sistema-item">
+          <div class="sistema-num" aria-hidden="true">04</div>
+          <div class="sistema-content">
+            <h3 class="sistema-name">Gestão de Clientes</h3>
+            <p class="sistema-desc">
+              Histórico completo de compras, crediário, limite de crédito e
+              relacionamento com cada cliente da sua loja.
+            </p>
+          </div>
+          <div class="sistema-sep"></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="faq-inner">
+        <!-- Left: sticky header -->
+        <div class="faq-sticky">
+          <span class="section-tag">FAQ</span>
+          <h2 class="section-title">Dúvidas<br />frequentes</h2>
+          <p class="section-sub">
+            Tudo que você precisa saber sobre o Matti antes de começar.
+          </p>
+          <span class="faq-big-num" aria-hidden="true">05</span>
+        </div>
+
+        <!-- Right: accordion -->
+        <div class="faq-list">
+          <div
+            class="faq-item hoverable"
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+          >
+            <div class="faq-trigger">
+              <span class="faq-num">01</span>
+              <span class="faq-question"
+                >O que é um ERP para loja de materiais de construção?</span
+              >
+              <span class="faq-icon" aria-hidden="true"></span>
+            </div>
+            <div class="faq-panel">
+              <p class="faq-answer">
+                É um sistema de gestão integrado que ajuda a controlar todas as
+                áreas do negócio, como estoque, vendas, compras, financeiro e
+                emissão de notas fiscais, facilitando a administração e
+                reduzindo erros manuais.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="faq-item hoverable"
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+          >
+            <div class="faq-trigger">
+              <span class="faq-num">02</span>
+              <span class="faq-question"
+                >Como o ERP pode ajudar no controle de estoque da loja?</span
+              >
+              <span class="faq-icon" aria-hidden="true"></span>
+            </div>
+            <div class="faq-panel">
+              <p class="faq-answer">
+                O sistema permite acompanhar a entrada e saída de produtos em
+                tempo real, emitir alertas de reposição, organizar variações
+                (cor, tamanho, marca) e evitar rupturas ou excessos de
+                mercadorias.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="faq-item hoverable"
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+          >
+            <div class="faq-trigger">
+              <span class="faq-num">03</span>
+              <span class="faq-question"
+                >O ERP faz integração com emissão de NF-e e NFC-e?</span
+              >
+              <span class="faq-icon" aria-hidden="true"></span>
+            </div>
+            <div class="faq-panel">
+              <p class="faq-answer">
+                Sim. Ele gera e emite automaticamente notas fiscais eletrônicas
+                (NF-e) e cupons fiscais eletrônicos (NFC-e), garantindo
+                conformidade com a legislação e maior agilidade no atendimento
+                ao cliente.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="faq-item hoverable"
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+          >
+            <div class="faq-trigger">
+              <span class="faq-num">04</span>
+              <span class="faq-question"
+                >Posso controlar diferentes formas de pagamento, como crediário,
+                cartão e PIX?</span
+              >
+              <span class="faq-icon" aria-hidden="true"></span>
+            </div>
+            <div class="faq-panel">
+              <p class="faq-answer">
+                Sim. O sistema centraliza todas as formas de pagamento,
+                permitindo controlar recebimentos, conciliação bancária,
+                parcelamentos e até gerar boletos ou QR Code para PIX.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="faq-item hoverable"
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+          >
+            <div class="faq-trigger">
+              <span class="faq-num">05</span>
+              <span class="faq-question"
+                >O ERP ajuda a aumentar as vendas?</span
+              >
+              <span class="faq-icon" aria-hidden="true"></span>
+            </div>
+            <div class="faq-panel">
+              <p class="faq-answer">
+                Sim. Com informações mais organizadas, relatórios de desempenho
+                e catálogo online integrado, o ERP melhora o atendimento,
+                agiliza o processo de venda e permite estratégias de fidelização
+                de clientes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="contato">
+      <div class="cta-final-wrap">
+        <span class="section-tag" style="color: var(--accent-dk)"
+          >Pronto para começar?</span
+        >
+        <h2 class="section-title">Controle total, sem complicação</h2>
+        <p class="section-sub">
+          Gerencie estoque, vendas e clientes em um só sistema fácil de usar!
+        </p>
+        <a
+          href="https://wa.me/5533999318711"
+          class="btn-gold hoverable"
+          id="cta-final-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Fale conosco pelo WhatsApp"
+        >
+          Fale conosco
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+            />
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.116 1.528 5.845L0 24l6.335-1.506A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-4.998-1.371l-.358-.213-3.758.893.937-3.664-.233-.377A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"
+            />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <div class="footer-logo-text">MATTI<span>.</span></div>
+          <p class="footer-tagline">
+            O ERP do MatCom — simplifique sua<br />gestão, aumente seus
+            resultados.
+          </p>
+        </div>
+        <div>
+          <p class="footer-col-title">Navegação</p>
+          <ul class="footer-links">
+            <li><a href="#funcionalidades">Funcionalidades</a></li>
+            <li><a href="#sistema">Sistema</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Contato</p>
+          <address class="footer-address" style="font-style: normal">
+            Rua São Francisco, 175<br />Mantena-MG
+          </address>
+          <a href="tel:+5533999318711" class="footer-phone">(33) 99931-8711</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2025 Matti · Apex Software Ltda · CNPJ 35.126.566/0001-49
+        </p>
+        <p class="footer-copy">
+          <a
+            href="https://matti.com.br/"
+            style="color: var(--ink-44); text-decoration: none"
+            >matti.com.br</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        "use strict";
+
+        /* ── LENIS ── */
+        const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const href = a.getAttribute("href");
+            if (href && href.length > 1) {
+              const target = document.querySelector(href);
+              if (target) {
+                e.preventDefault();
+                lenis.scrollTo(target, {
+                  duration: 1.8,
+                  easing: (x) => 1 - Math.pow(1 - x, 4),
+                });
+              }
+            }
+          });
+        });
+
+        /* ── NAV BLUR ON SCROLL ── */
+        const nav = document.getElementById("nav");
+        lenis.on("scroll", ({ scroll }) => {
+          nav.classList.toggle("scrolled", scroll > 60);
+        });
+
+        /* ── HAMBURGER MENU ── */
+        const hamburger = document.getElementById("navHamburger");
+        const mobileMenu = document.getElementById("mobileMenu");
+        function toggleMobileMenu(force) {
+          const isOpen =
+            typeof force === "boolean"
+              ? force
+              : !hamburger.classList.contains("open");
+          hamburger.classList.toggle("open", isOpen);
+          mobileMenu.classList.toggle("open", isOpen);
+          hamburger.setAttribute("aria-expanded", isOpen);
+          mobileMenu.setAttribute("aria-hidden", !isOpen);
+          document.body.style.overflow = isOpen ? "hidden" : "";
+        }
+        hamburger.addEventListener("click", () => toggleMobileMenu());
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => toggleMobileMenu(false));
+        });
+
+        /* ── BOOT ── */
+        boot();
+        function boot() {
+          gsap.registerPlugin(ScrollTrigger);
+
+          /* Hero clip-reveal */
+          gsap.to(".hero-title .line-inner", {
+            translateY: "0%",
+            duration: 1,
+            ease: "power4.out",
+            stagger: 0.1,
+            delay: 0.1,
+            clearProps: "willChange",
+          });
+          gsap.to(".hero-sub", {
+            opacity: 1,
+            duration: 0.85,
+            ease: "power3.out",
+            delay: 0.55,
+          });
+          gsap.to(".hero-ctas", {
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            delay: 0.75,
+          });
+          gsap.to("#hero-img", {
+            opacity: 1,
+            duration: 1.2,
+            ease: "power3.out",
+            delay: 0.4,
+            clearProps: "willChange",
+          });
+
+          /* Hero parallax M */
+          gsap.to(".hero-bg-letter", {
+            yPercent: -30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+
+          /* ── MARQUEE ── */
+          const items = [
+            "Gestão de Estoque",
+            "Emissão de NF-e",
+            "Controle de Entregas",
+            "Fluxo de Caixa",
+            "Crediário",
+            "PIX",
+            "Boleto",
+            "CMV Automático",
+            "Venda Futura",
+            "Importação de XML",
+            "Orçamentos",
+            "NFC-e",
+          ];
+          const track = document.getElementById("marquee-track");
+          [...items, ...items].forEach((label) => {
+            const s = document.createElement("span");
+            s.className = "marquee-item";
+            s.textContent = label;
+            track.appendChild(s);
+          });
+
+          let paused = false;
+          let pos = 0;
+          const speed = 0.6;
+          const mSection = document.querySelector(".marquee-section");
+          mSection.addEventListener("mouseenter", () => {
+            paused = true;
+          });
+          mSection.addEventListener("mouseleave", () => {
+            paused = false;
+          });
+
+          (function tickMarquee() {
+            if (!paused) {
+              const halfW = track.scrollWidth / 2;
+              pos -= speed;
+              if (Math.abs(pos) >= halfW) pos = 0;
+              track.style.transform = `translateX(${pos}px)`;
+            }
+            requestAnimationFrame(tickMarquee);
+          })();
+
+          /* ── FEATURE CARDS ── */
+          gsap.utils.toArray(".feat-card").forEach((card, i) => {
+            gsap.fromTo(
+              card,
+              { y: 60, opacity: 0, scale: 0.97 },
+              {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 1.1,
+                ease: "power3.out",
+                delay: i * 0.18,
+                scrollTrigger: {
+                  trigger: ".feat-grid",
+                  start: "top 78%",
+                  once: true,
+                },
+                clearProps: "transform,opacity,willChange",
+              },
+            );
+          });
+
+          gsap.fromTo(
+            ".feat-minor-item",
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: "power2.out",
+              stagger: 0.07,
+              scrollTrigger: {
+                trigger: ".feat-minor",
+                start: "top 85%",
+                once: true,
+              },
+              clearProps: "transform,opacity,willChange",
+            },
+          );
+
+          /* ── SISTEMA line draw ── */
+          document.querySelectorAll(".sistema-sep").forEach((sep) => {
+            gsap.to(sep, {
+              scaleX: 1,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: { trigger: sep, start: "top 90%", once: true },
+              clearProps: "willChange",
+            });
+          });
+
+          /* Sistema items fade */
+          document.querySelectorAll(".sistema-item").forEach((item, i) => {
+            gsap.fromTo(
+              item,
+              { opacity: 0, x: -20 },
+              {
+                opacity: 1,
+                x: 0,
+                duration: 0.7,
+                ease: "power2.out",
+                delay: i * 0.06,
+                scrollTrigger: { trigger: item, start: "top 85%", once: true },
+                clearProps: "willChange",
+              },
+            );
+          });
+
+          /* ── STATS curtain wipe ── */
+          gsap.to("#stats-curtain", {
+            yPercent: -100,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: "#stats",
+              start: "top 65%",
+              end: "top 10%",
+              scrub: 0.8,
+            },
+          });
+
+          /* ── STATS counters ── */
+          document.querySelectorAll(".stat-val").forEach((el) => {
+            const target = parseInt(el.dataset.target, 10);
+            const obj = { val: 0 };
+            ScrollTrigger.create({
+              trigger: el,
+              start: "top 80%",
+              once: true,
+              onEnter() {
+                gsap.to(obj, {
+                  val: target,
+                  duration: 1.8,
+                  ease: "power2.out",
+                  snap: { val: 1 },
+                  onUpdate() {
+                    el.textContent = Math.round(obj.val);
+                  },
+                  clearProps: "willChange",
+                });
+              },
+            });
+          });
+
+          /* ── FAQ accordion ── */
+          document.querySelectorAll(".faq-item").forEach((item) => {
+            const panel = item.querySelector(".faq-panel");
+            const trigger = item.querySelector(".faq-trigger");
+
+            function toggleFaq() {
+              const isOpen = item.classList.contains("open");
+              document.querySelectorAll(".faq-item.open").forEach((open) => {
+                open.classList.remove("open");
+                open.setAttribute("aria-expanded", "false");
+                gsap.to(open.querySelector(".faq-panel"), {
+                  height: 0,
+                  duration: 0.45,
+                  ease: "power2.inOut",
+                });
+              });
+              if (!isOpen) {
+                item.classList.add("open");
+                item.setAttribute("aria-expanded", "true");
+                gsap.to(panel, {
+                  height: "auto",
+                  duration: 0.55,
+                  ease: "power2.out",
+                });
+              }
+            }
+
+            trigger.addEventListener("click", toggleFaq);
+            item.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleFaq();
+              }
+            });
+          });
+
+          /* ── MAGNETIC BUTTON (hero CTA) ── */
+          function makeMagnetic(id) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.addEventListener("mousemove", (e) => {
+              const r = btn.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              gsap.to(btn, {
+                x: dx * 0.35,
+                y: dy * 0.35,
+                duration: 0.4,
+                ease: "power2.out",
+              });
+            });
+            btn.addEventListener("mouseleave", () => {
+              gsap.to(btn, {
+                x: 0,
+                y: 0,
+                duration: 0.65,
+                ease: "elastic.out(1,0.4)",
+                clearProps: "willChange",
+              });
+            });
+          }
+          makeMagnetic("hero-cta");
+          makeMagnetic("cta-final-btn");
+        }
+      })();
+    </script>
+  </body>
+</html>
